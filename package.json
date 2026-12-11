@@ -7,11 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "prepare": "husky"
   },
   "dependencies": {
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
+    "husky": "^9.1.7",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
