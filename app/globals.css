@@ -1,1 +1,86 @@
 @import "tailwindcss";
+@import "@heroui/styles";
+
+:root,
+.light,
+.default,
+[data-theme="light"],
+[data-theme="default"] {
+  /* Theme Colors (Light Mode) */
+  --accent: oklch(54.00% 0.16 95);
+  --accent-foreground: oklch(99.11% 0 0);
+  --background: oklch(97.02% 0.002 95);
+  --border: oklch(90.00% 0.002 95);
+  --danger: oklch(65.32% 0.2337 6.68);
+  --danger-foreground: oklch(99.11% 0 0);
+  --default: oklch(94.00% 0.002 95);
+  --default-foreground: oklch(21.03% 0.0059 95);
+  --field-background: oklch(100.00% 0.001 95);
+  --field-border: transparent;
+  --field-foreground: oklch(21.03% 0.002 95);
+  --field-placeholder: oklch(55.17% 0.004 95);
+  --focus: oklch(54.00% 0.16 95);
+  --foreground: oklch(21.03% 0.002 95);
+  --muted: oklch(55.17% 0.004 95);
+  --overlay: oklch(100.00% 0.0006 95);
+  --overlay-foreground: oklch(21.03% 0.002 95);
+  --scrollbar: oklch(87.10% 0.002 95);
+  --segment: oklch(100.00% 0.002 95);
+  --segment-foreground: oklch(21.03% 0.002 95);
+  --separator: oklch(92.00% 0.002 95);
+  --success: oklch(73.29% 0.1943 131.75);
+  --success-foreground: oklch(21.03% 0.0059 131.75);
+  --surface: oklch(100.00% 0.001 95);
+  --surface-foreground: oklch(21.03% 0.002 95);
+  --surface-secondary: oklch(95.24% 0.0016 95);
+  --surface-secondary-foreground: oklch(21.03% 0.002 95);
+  --surface-tertiary: oklch(93.73% 0.0016 95);
+  --surface-tertiary-foreground: oklch(21.03% 0.002 95);
+  --warning: oklch(78.19% 0.1591 53.27);
+  --warning-foreground: oklch(21.03% 0.0059 53.27);
+
+  /* Border Radius */
+  --radius: 0.25rem;
+  --field-radius: 1rem;
+
+  /* Font Family */
+  /* Make sure to load Bricolage Grotesque font in your app */
+  --font-sans: var(--font-bricolage-grotesque);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Theme Colors (Dark Mode) */
+  --accent: oklch(54.00% 0.16 95);
+  --accent-foreground: oklch(99.11% 0 0);
+  --background: oklch(12.00% 0.002 95);
+  --border: oklch(28.00% 0.002 95);
+  --danger: oklch(59.40% 0.1975 5.57);
+  --danger-foreground: oklch(99.11% 0 0);
+  --default: oklch(27.40% 0.002 95);
+  --default-foreground: oklch(99.11% 0 0);
+  --field-background: oklch(21.03% 0.004 95);
+  --field-border: transparent;
+  --field-foreground: oklch(99.11% 0.002 95);
+  --field-placeholder: oklch(70.50% 0.004 95);
+  --focus: oklch(54.00% 0.16 95);
+  --foreground: oklch(99.11% 0.002 95);
+  --muted: oklch(70.50% 0.004 95);
+  --overlay: oklch(21.03% 0.004 95);
+  --overlay-foreground: oklch(99.11% 0.002 95);
+  --scrollbar: oklch(70.50% 0.002 95);
+  --segment: oklch(39.64% 0.002 95);
+  --segment-foreground: oklch(99.11% 0.002 95);
+  --separator: oklch(25.00% 0.002 95);
+  --success: oklch(73.29% 0.1943 131.75);
+  --success-foreground: oklch(21.03% 0.0059 131.75);
+  --surface: oklch(21.03% 0.004 95);
+  --surface-foreground: oklch(99.11% 0.002 95);
+  --surface-secondary: oklch(25.70% 0.003 95);
+  --surface-secondary-foreground: oklch(99.11% 0.002 95);
+  --surface-tertiary: oklch(27.21% 0.003 95);
+  --surface-tertiary-foreground: oklch(99.11% 0.002 95);
+  --warning: oklch(82.03% 0.1394 57.28);
+  --warning-foreground: oklch(21.03% 0.0059 57.28);
+}
