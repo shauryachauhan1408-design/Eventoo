@@ -1,12 +1,17 @@
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
+import { relations } from "./relations";
 
-let db: ReturnType<typeof drizzle> | null = null;
+const createDb = () => {
+  const client = neon(process.env.DATABASE_URL as string);
+  return drizzle({ client, relations });
+};
+
+let db: ReturnType<typeof createDb> | null = null;
 
 export const getDb = () => {
-  if (db) return db;
-
-  const sql = neon(process.env.DATABASE_UR as string);
-  db = drizzle({ client: sql });
+  if (!db) {
+    db = createDb();
+  }
   return db;
 };
