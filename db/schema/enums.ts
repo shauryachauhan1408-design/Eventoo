@@ -1,7 +1,9 @@
-import { pgEnum } from "drizzle-orm/pg-core";
+import { snakeCase } from "drizzle-orm/pg-core";
 
-export const eventReactionType = pgEnum("type", ["like", "dislike"]);
-export const eventAttendeeGender = pgEnum("gender", [
+const app = snakeCase.schema("app");
+
+export const eventReactionType = app.enum("type", ["like", "dislike"]);
+export const eventAttendeeGender = app.enum("gender", [
   "male",
   "female",
   "others",

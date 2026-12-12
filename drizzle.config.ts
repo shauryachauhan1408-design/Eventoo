@@ -5,9 +5,10 @@ dotenv.config({ path: ".env.local" });
 
 export default defineConfig({
   out: "./drizzle",
-  schema: "./db/schema.ts",
+  schema: "./db/schema",
   dialect: "postgresql",
   dbCredentials: {
     url: process.env.DATABASE_URL as string,
   },
+  schemaFilter: ["app"],
 });

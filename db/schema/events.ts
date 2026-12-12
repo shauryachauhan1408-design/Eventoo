@@ -1,8 +1,16 @@
-import { snakeCase } from "drizzle-orm/pg-core";
+import { pgSchema, snakeCase } from "drizzle-orm/pg-core";
 import { uuidv7 } from "uuidv7";
 import { eventAttendeeGender, eventReactionType } from "./enums";
 
-export const events = snakeCase.table("events", (t) => ({
+export const neonAuth = pgSchema("neon_auth");
+
+export const users = neonAuth.table("user", (t) => ({
+  id: t.uuid().primaryKey(),
+}));
+
+export const app = snakeCase.schema("app");
+
+export const events = app.table("events", (t) => ({
   id: t
     .uuid()
     .primaryKey()
@@ -17,11 +25,12 @@ export const events = snakeCase.table("events", (t) => ({
   startTime: t.time().notNull(),
   endTime: t.time().notNull(),
   timeZone: t.text().default("Asia/Kolkata"),
+  organiserId: t.uuid().references(() => users.id),
   organiserEmail: t.text(),
   capacity: t.integer().default(1),
 }));
 
-export const eventViews = snakeCase.table("event_views", (t) => ({
+export const eventViews = app.table("event_views", (t) => ({
   id: t
     .uuid()
     .primaryKey()
@@ -33,7 +42,7 @@ export const eventViews = snakeCase.table("event_views", (t) => ({
   visiterId: t.uuid().notNull().unique(),
 }));
 
-export const eventReactions = snakeCase.table("event_reactions", (t) => ({
+export const eventReactions = app.table("event_reactions", (t) => ({
   id: t
     .uuid()
     .primaryKey()
@@ -46,7 +55,7 @@ export const eventReactions = snakeCase.table("event_reactions", (t) => ({
   type: eventReactionType().notNull(),
 }));
 
-export const eventResponses = snakeCase.table("event_responses", (t) => ({
+export const eventResponses = app.table("event_responses", (t) => ({
   id: t
     .uuid()
     .primaryKey()
@@ -59,7 +68,7 @@ export const eventResponses = snakeCase.table("event_responses", (t) => ({
   email: t.text().notNull(),
 }));
 
-export const eventAttendees = snakeCase.table("event_attendees", (t) => ({
+export const eventAttendees = app.table("event_attendees", (t) => ({
   id: t
     .uuid()
     .primaryKey()
