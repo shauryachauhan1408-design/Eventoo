@@ -5,6 +5,15 @@ export type GetEventsByOrganiserResponse = {
   data?: Event[];
   error?: string;
 };
+export type SigninResponse = {
+  success: boolean;
+  error?: string;
+};
+export type SignupResponse = {
+  success: boolean;
+  error?: string;
+  email?: string;
+};
 
 export type GetEventResponse = {
   success: boolean;
