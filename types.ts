@@ -1,0 +1,20 @@
+import type { NewEvent as Event } from "@/db/types";
+
+export type GetEventsByOrganiserResponse = {
+  success: boolean;
+  data?: Event[];
+  error?: string;
+};
+
+export type GetEventResponse = {
+  success: boolean;
+  data?: {
+    event: Event;
+    attendee_count: number;
+    view_count: number;
+    like_count: number;
+    dislike_count: number;
+    response_count: number;
+  };
+  error?: string;
+};
