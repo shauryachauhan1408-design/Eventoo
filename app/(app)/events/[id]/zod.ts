@@ -1,13 +1,16 @@
-import z from "zod";
+import { z } from "zod/v4";
 
-export const createEventResponseInput = z.object({
-  email: z.email(),
-  eventId: z.uuidv7(),
-  attendees: z.array(
-    z.object({
-      name: z.string(),
-      age: z.number().positive().min(8).max(80),
-      gender: z.enum(["male", "female", "others"]),
-    }),
-  ),
+export const editEventInput = z.object({
+  eventId: z.string(),
+  pic: z.string().optional(),
+  name: z.string(),
+  description: z.string().optional(),
+  venue: z.string(),
+  fee: z.coerce.number().min(0),
+  startDate: z.iso.date(),
+  endDate: z.iso.date(),
+  startTime: z.iso.time(),
+  endTime: z.iso.time(),
+  timeZone: z.string(),
+  capacity: z.coerce.number().min(1),
 });

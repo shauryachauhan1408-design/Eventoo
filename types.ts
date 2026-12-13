@@ -15,6 +15,23 @@ export type SignupResponse = {
   email?: string;
 };
 
+export type CreateEventResponseResponse = {
+  success: boolean;
+  error?: string;
+};
+
+export type CreateEventResponse = {
+  success: boolean;
+  error?: string;
+};
+export type EditEventResponse = {
+  success: boolean;
+  error?: string;
+};
+export type DeleteEventResponse = {
+  success: boolean;
+  error?: string;
+};
 export type GetEventResponse = {
   success: boolean;
   data?: {

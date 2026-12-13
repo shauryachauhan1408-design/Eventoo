@@ -1,6 +1,6 @@
 "use server";
 
-import z, { ZodError } from "zod";
+import z, { ZodError } from "zod/v4";
 import { getAuthServer } from "@/lib/auth/server";
 import type { SignupResponse } from "@/types";
 import { signupInput } from "./zod";
@@ -10,20 +10,16 @@ export const signup = async (
   formData: FormData,
 ): Promise<SignupResponse> => {
   try {
-    const { name, email, password } = signupInput.parse({
+    const parsedSignupInput = signupInput.parse({
       name: formData.get("name") as string,
       email: formData.get("email") as string,
       password: formData.get("password") as string,
     });
-    const { error } = await getAuthServer().signUp.email({
-      name,
-      email,
-      password,
-    });
+    const { error } = await getAuthServer().signUp.email(parsedSignupInput);
     if (error) {
       return { success: false, error: error.message };
     }
-    return { success: true, email };
+    return { success: true, email: parsedSignupInput.email };
   } catch (error) {
     console.error("Error at signup", error);
     if (error instanceof ZodError) {

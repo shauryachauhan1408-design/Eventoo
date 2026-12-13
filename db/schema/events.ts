@@ -25,9 +25,12 @@ export const events = app.table("events", (t) => ({
   startTime: t.time().notNull(),
   endTime: t.time().notNull(),
   timeZone: t.text().default("Asia/Kolkata"),
-  organiserId: t.uuid().references(() => users.id),
-  organiserEmail: t.text(),
-  capacity: t.integer().default(1),
+  organiserId: t
+    .uuid()
+    .notNull()
+    .references(() => users.id),
+  organiserEmail: t.text().notNull(),
+  capacity: t.integer().notNull().default(1),
 }));
 
 export const eventViews = app.table("event_views", (t) => ({

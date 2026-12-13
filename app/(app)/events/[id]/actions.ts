@@ -1,34 +1,80 @@
 "use server";
 
+import { eq } from "drizzle-orm";
+import { ZodError, z } from "zod/v4";
 import { getDb } from "@/db";
-import type { GetEventResponse } from "@/types";
+import { events } from "@/db/schema/events";
+import { getAuthServer } from "@/lib/auth/server";
+import type { DeleteEventResponse, EditEventResponse } from "@/types";
+import { editEventInput } from "./zod";
 
-export const getEvent = async (id: string): Promise<GetEventResponse> => {
+export const deleteEvent = async (id: string): Promise<DeleteEventResponse> => {
   try {
+    const { data: session } = await getAuthServer().getSession();
+    if (!session?.user) {
+      return { success: false, error: "Unauthorised" };
+    }
     const event = await getDb().query.events.findFirst({
       where: { id },
-      with: {
-        attendees: { columns: { id: true } },
-        views: { columns: { id: true } },
-        likes: { columns: { id: true } },
-        dislikes: { columns: { id: true } },
-        responses: { columns: { id: true } },
-      },
+      columns: { id: true },
     });
-    if (!event) return { success: false, error: "Event not found" };
-    return {
-      success: true,
-      data: {
-        event,
-        attendee_count: event.attendees.length,
-        view_count: event.views.length,
-        like_count: event.likes.length,
-        dislike_count: event.dislikes.length,
-        response_count: event.responses.length,
-      },
-    };
+    if (!event) {
+      return { success: false, error: "Event not found" };
+    }
+
+    await getDb().delete(events).where(eq(events.id, id));
+    return { success: true };
   } catch (error) {
-    console.error("Error at getEvent", error);
+    console.error("Error at deleteEvent", error);
+    return { success: false, error: "Internal Server Error" };
+  }
+};
+
+export const editEvent = async (
+  _prevState: { success: boolean; error?: string },
+  formData: FormData,
+): Promise<EditEventResponse> => {
+  try {
+    const { data: session } = await getAuthServer().getSession();
+    if (!session?.user) {
+      return { success: false, error: "Unauthorised" };
+    }
+    const { eventId, ...parsedEventInput } = editEventInput.parse({
+      eventId: formData.get("event_id") as string,
+      pic: formData.get("pic") as string,
+      name: formData.get("name") as string,
+      description: formData.get("description") as string,
+      venue: formData.get("venue") as string,
+      fee: formData.get("fee") as string,
+      startDate: formData.get("startDate") as string,
+      endDate: formData.get("endDate") as string,
+      startTime: formData.get("startTime") as string,
+      endTime: formData.get("endTime") as string,
+      timeZone: formData.get("timeZone") as string,
+      capacity: formData.get("capacity") as string,
+    });
+
+    const event = await getDb().query.events.findFirst({
+      where: { id: eventId, organiserId: session.user.id },
+      columns: { id: true },
+    });
+    if (!event) {
+      return { success: false, error: "Event not found" };
+    }
+
+    await getDb()
+      .update(events)
+      .set({
+        ...parsedEventInput,
+      })
+      .where(eq(events.id, eventId));
+
+    return { success: true };
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return { success: false, error: z.prettifyError(error) };
+    }
+    console.error("Error at createEvent", error);
     return { success: false, error: "Internal Server Error" };
   }
 };
