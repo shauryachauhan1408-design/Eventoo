@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getEvent } from "@/app/(app)/actions";
 import { getDb } from "@/db";
 
 export async function generateMetadata({
@@ -29,5 +30,8 @@ export default async function Form({
   params: Promise<{ eventId: string }>;
 }) {
   const { eventId } = await params;
-  return <div>{eventId}</div>;
+  const { success, data: event, error } = await getEvent(eventId);
+  if (!success) return <div>{error}</div>;
+
+  return <div>{JSON.stringify(event)}</div>;
 }
