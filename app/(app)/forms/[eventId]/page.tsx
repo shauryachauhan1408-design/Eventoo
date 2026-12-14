@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getEvent } from "@/app/(app)/actions";
+import { EventViewTracker } from "@/components/event-view-tracker";
 import { getDb } from "@/db";
 
 export async function generateMetadata({
@@ -33,5 +34,10 @@ export default async function Form({
   const { success, data: event, error } = await getEvent(eventId);
   if (!success) return <div>{error}</div>;
 
-  return <div>{JSON.stringify(event)}</div>;
+  return (
+    <div>
+      <EventViewTracker eventId={eventId} />
+      <div>{JSON.stringify(event)}</div>
+    </div>
+  );
 }
