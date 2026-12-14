@@ -49,11 +49,11 @@ export const createEvent = async (
       description: formData.get("description") as string,
       venue: formData.get("venue") as string,
       fee: formData.get("fee") as string,
-      startDate: formData.get("startDate") as string,
-      endDate: formData.get("endDate") as string,
-      startTime: formData.get("startTime") as string,
-      endTime: formData.get("endTime") as string,
-      timeZone: formData.get("timeZone") as string,
+      startDate: formData.get("start_date") as string,
+      endDate: formData.get("end_date") as string,
+      startTime: formData.get("start_time") as string,
+      endTime: formData.get("end_time") as string,
+      timeZone: formData.get("time_zone") as string,
       capacity: formData.get("capacity") as string,
     });
 
