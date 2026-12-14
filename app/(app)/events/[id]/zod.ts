@@ -2,7 +2,7 @@ import { z } from "zod/v4";
 
 export const editEventInput = z.object({
   eventId: z.string(),
-  pic: z.string().optional(),
+  posterKey: z.string().optional(),
   name: z.string(),
   description: z.string().optional(),
   venue: z.string(),

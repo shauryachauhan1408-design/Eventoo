@@ -41,7 +41,7 @@ export const editEvent = async (
     }
     const { eventId, ...parsedEventInput } = editEventInput.parse({
       eventId: formData.get("event_id") as string,
-      pic: formData.get("pic") as string,
+      posterKey: formData.get("poster_key") as string,
       name: formData.get("name") as string,
       description: formData.get("description") as string,
       venue: formData.get("venue") as string,

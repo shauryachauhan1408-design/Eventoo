@@ -1,7 +1,7 @@
 import z from "zod/v4";
 
 export const createEventInput = z.object({
-  pic: z.string().optional(),
+  posterKey: z.string().optional(),
   name: z.string(),
   description: z.string().optional(),
   venue: z.string(),

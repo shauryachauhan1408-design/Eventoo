@@ -15,7 +15,7 @@ export const events = app.table("events", (t) => ({
     .uuid()
     .primaryKey()
     .$defaultFn(() => uuidv7()),
-  pic: t.text(),
+  poster_key: t.text(),
   name: t.text().notNull(),
   description: t.text(),
   venue: t.text().notNull(),

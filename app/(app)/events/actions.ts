@@ -44,7 +44,7 @@ export const createEvent = async (
       return { success: false, error: "Unauthorised" };
     }
     const parsedEventInput = createEventInput.parse({
-      pic: formData.get("pic") as string,
+      posterKey: formData.get("poster_key") as string,
       name: formData.get("name") as string,
       description: formData.get("description") as string,
       venue: formData.get("venue") as string,
