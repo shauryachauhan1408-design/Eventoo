@@ -28,7 +28,7 @@ export default function Signin() {
     }
   }, [state, router]);
   return (
-    <div className="bg-background min-h-screen flex justify-center items-center">
+    <div className="min-h-screen flex justify-center items-center">
       <form action={formAction}>
         <Card className="w-[320px] max-w-full flex flex-col items-center justify-center p-5">
           <Card.Header>

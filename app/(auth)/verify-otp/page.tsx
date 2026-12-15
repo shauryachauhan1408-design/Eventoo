@@ -32,7 +32,7 @@ export default function VerifyOtp({
   }, [otp, email, router]);
 
   return (
-    <div className="bg-background min-h-screen flex justify-center items-center">
+    <div className="min-h-screen flex justify-center items-center">
       <Card className="w-[320px] max-w-full flex flex-col items-center justify-center p-5">
         <CardContent className="w-full flex flex-col items-center justify-center gap-4">
           <div className="flex flex-col gap-1">
