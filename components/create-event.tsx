@@ -58,7 +58,6 @@ export function CreateEvent() {
                       <Label htmlFor="poster">Poster</Label>
                       <Input
                         id="poster"
-                        name="poster"
                         type="file"
                         variant="secondary"
                         onChange={handleUpload}
