@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: new URL(process.env.AWS_ENDPOINT_URL_S3 as string).hostname,
+      },
+    ],
+  },
 };
 
 export default nextConfig;

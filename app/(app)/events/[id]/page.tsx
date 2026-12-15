@@ -1,5 +1,6 @@
 import { getEvent } from "@/app/(app)/actions";
 import { EditEvent } from "@/components/edit-event";
+import { EventPoster } from "@/components/event-poster";
 
 export default async function Event({
   params,
@@ -12,6 +13,7 @@ export default async function Event({
 
   return (
     <div>
+      <EventPoster posterKey={event.posterKey ?? undefined} />
       <EditEvent event={event} />
     </div>
   );
