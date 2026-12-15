@@ -1,4 +1,5 @@
 import { getEvent } from "@/app/(app)/actions";
+import { EditEvent } from "@/components/edit-event";
 
 export default async function Event({
   params,
@@ -7,7 +8,11 @@ export default async function Event({
 }) {
   const { id } = await params;
   const { success, data: event, error } = await getEvent(id);
-  if (!success) return <div>{error}</div>;
+  if (!success || !event) return <div>{error}</div>;
 
-  return <div>{JSON.stringify(event)}</div>;
+  return (
+    <div>
+      <EditEvent event={event} />
+    </div>
+  );
 }

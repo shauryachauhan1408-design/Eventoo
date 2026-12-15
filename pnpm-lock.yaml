@@ -203,6 +203,9 @@ importers:
       '@heroui/styles':
         specifier: ^3.2.9
         version: 3.2.9(tailwindcss@4.3.3)
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       '@neon/auth':
         specifier: ^0.8.2
         version: 0.8.2(@opentelemetry/api@1.9.1)(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.2.2)(@opentelemetry/api@1.9.1)(zod@4.6.7)))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.2.2)(@opentelemetry/api@1.9.1)(zod@4.6.7))(kysely@0.29.9)(nanostores@1.5.5)(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

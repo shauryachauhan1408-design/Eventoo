@@ -1,7 +1,24 @@
 import { getDb } from "@/db";
-import type { GetEventResponse } from "@/types";
+import type { GetEventResponse, GetEventWithStatsResponse } from "@/types";
 
 export const getEvent = async (id: string): Promise<GetEventResponse> => {
+  try {
+    const event = await getDb().query.events.findFirst({
+      where: { id },
+    });
+    if (!event) {
+      return { success: false, error: "Event not found" };
+    }
+    return { success: true, data: event };
+  } catch (error) {
+    console.error("Error at getEvent", error);
+    return { success: false, error: "Internal Server Error" };
+  }
+};
+
+export const getEventWithStats = async (
+  id: string,
+): Promise<GetEventWithStatsResponse> => {
   try {
     const event = await getDb().query.events.findFirst({
       where: { id },
@@ -28,7 +45,7 @@ export const getEvent = async (id: string): Promise<GetEventResponse> => {
       },
     };
   } catch (error) {
-    console.error("Error at getEvent", error);
+    console.error("Error at getEventWithStats", error);
     return { success: false, error: "Internal Server Error" };
   }
 };

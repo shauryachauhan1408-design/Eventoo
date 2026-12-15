@@ -15,7 +15,7 @@ export const events = app.table("events", (t) => ({
     .uuid()
     .primaryKey()
     .$defaultFn(() => uuidv7()),
-  poster_key: t.text(),
+  posterKey: t.text(),
   name: t.text().notNull(),
   description: t.text(),
   venue: t.text().notNull(),
@@ -24,7 +24,7 @@ export const events = app.table("events", (t) => ({
   endDate: t.date({ mode: "string" }).notNull(),
   startTime: t.time().notNull(),
   endTime: t.time().notNull(),
-  timeZone: t.text().default("Asia/Kolkata"),
+  timeZone: t.text().notNull().default("Asia/Kolkata"),
   organiserId: t
     .uuid()
     .notNull()

@@ -62,7 +62,7 @@ export function CreateEvent() {
                         type="file"
                         variant="secondary"
                         onChange={handleUpload}
-                        accept="images/*"
+                        accept="image/*"
                       />
                     </div>
                     <div className="flex flex-col gap-1 w-full md:col-span-1">

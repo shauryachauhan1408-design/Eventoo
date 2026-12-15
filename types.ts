@@ -34,6 +34,12 @@ export type DeleteEventResponse = {
 };
 export type GetEventResponse = {
   success: boolean;
+  data?: Event;
+  error?: string;
+};
+
+export type GetEventWithStatsResponse = {
+  success: boolean;
   data?: {
     event: Event;
     attendee_count: number;
