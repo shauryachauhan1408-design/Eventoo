@@ -124,9 +124,9 @@ export function EventPage({
           </Card>
         </div>
         <div className="col-span-12">
-          <div className="flex flex-col gap-2 md:justify-between md:gap-0 md:py-2">
+          <div className="flex flex-col gap-0.5 md:justify-between md:py-2">
             <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl">
+              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
                 <Persons />
               </Avatar>
               <div className="flex flex-1 flex-col justify-center gap-1">
@@ -139,7 +139,7 @@ export function EventPage({
               </div>
             </Card>
             <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl">
+              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
                 <Eye />
               </Avatar>
               <div className="flex flex-1 flex-col justify-center gap-1">
@@ -148,7 +148,7 @@ export function EventPage({
               </div>
             </Card>
             <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl">
+              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
                 <ThumbsUp />
               </Avatar>
               <div className="flex flex-1 flex-col justify-center gap-1">
@@ -157,7 +157,7 @@ export function EventPage({
               </div>
             </Card>
             <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl">
+              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
                 <ThumbsDown />
               </Avatar>
               <div className="flex flex-1 flex-col justify-center gap-1">
@@ -168,7 +168,7 @@ export function EventPage({
               </div>
             </Card>
             <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl">
+              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
                 <File />
               </Avatar>
               <div className="flex flex-1 flex-col justify-center gap-1">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getEventWithStats } from "@/app/(app)/actions";
 import { EventPage } from "@/components/event-page";
+import { DitherGradientShader } from "@/components/ui/dither-gradient-shader";
 import { getDb } from "@/db";
 
 export async function generateMetadata({
@@ -34,5 +35,9 @@ export default async function Event({
   const { success, data, error } = await getEventWithStats(id);
   if (!success || !data) return <div>{error}</div>;
 
-  return <EventPage data={data} />;
+  return (
+    <DitherGradientShader className="w-full h-full" accentColor="#8c6a00">
+      <EventPage data={data} />
+    </DitherGradientShader>
+  );
 }
