@@ -1,6 +1,5 @@
-import { getEvent } from "@/app/(app)/actions";
-import { EditEvent } from "@/components/edit-event";
-import { EventPoster } from "@/components/event-poster";
+import { getEventWithStats } from "@/app/(app)/actions";
+import { EventPage } from "@/components/event-page";
 
 export default async function Event({
   params,
@@ -8,13 +7,8 @@ export default async function Event({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { success, data: event, error } = await getEvent(id);
-  if (!success || !event) return <div>{error}</div>;
+  const { success, data, error } = await getEventWithStats(id);
+  if (!success || !data) return <div>{error}</div>;
 
-  return (
-    <div>
-      <EventPoster posterKey={event.posterKey ?? undefined} />
-      <EditEvent event={event} />
-    </div>
-  );
+  return <EventPage data={data} />;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { Pencil } from "@gravity-ui/icons";
 import {
   Button,
   Input,
@@ -44,7 +45,9 @@ export function EditEvent({ event }: { event: Event }) {
   };
   return (
     <Modal>
-      <Button>Edit Event</Button>
+      <Button isIconOnly aria-label="Edit" variant="secondary">
+        <Pencil />
+      </Button>
       <Modal.Backdrop variant="blur">
         <Modal.Container placement="center">
           <form action={formAction}>
