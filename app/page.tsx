@@ -1,9 +1,9 @@
-import { Button } from "@heroui/react";
+import Signout from "@/components/signout";
 
 export default function Home() {
   return (
     <div className="flex justify-center items-center min-h-screen">
-      <Button>Submit</Button>
+      <Signout />
     </div>
   );
 }
