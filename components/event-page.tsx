@@ -2,7 +2,6 @@ import {
   Eye,
   File,
   Persons,
-  QrCode,
   ThumbsDown,
   ThumbsUp,
   TrashBin,
@@ -12,6 +11,7 @@ import { format, parse } from "date-fns";
 import type { NewEvent as Event } from "@/db/types";
 import { EditEvent } from "./edit-event";
 import { EventPoster } from "./event-poster";
+import { ShareQR } from "./share-qr";
 
 export function EventPage({
   data: { event, ...stats },
@@ -68,10 +68,7 @@ export function EventPage({
                     <ButtonGroup.Separator />
                     <TrashBin /> Delete
                   </Button>
-                  <Button aria-label="Share">
-                    <ButtonGroup.Separator />
-                    <QrCode /> Share
-                  </Button>
+                  <ShareQR eventId={event.id ?? ""} />
                 </ButtonGroup>
               </div>
             </Card.Footer>
