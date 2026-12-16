@@ -1,4 +1,5 @@
 "use client";
+import { Plus } from "@gravity-ui/icons";
 import {
   Button,
   Input,
@@ -42,7 +43,9 @@ export function CreateEvent() {
   };
   return (
     <Modal>
-      <Button>Open Modal</Button>
+      <Button size="sm">
+        <Plus /> Event
+      </Button>
       <Modal.Backdrop variant="blur">
         <Modal.Container placement="center">
           <form action={formAction}>
