@@ -45,8 +45,8 @@ export function EditEvent({ event }: { event: Event }) {
   };
   return (
     <Modal>
-      <Button isIconOnly aria-label="Edit" variant="secondary">
-        <Pencil />
+      <Button aria-label="Edit">
+        <Pencil /> Edit
       </Button>
       <Modal.Backdrop variant="blur">
         <Modal.Container placement="center">

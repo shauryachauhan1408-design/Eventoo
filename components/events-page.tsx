@@ -1,5 +1,5 @@
 import { ArrowUpRight, Person } from "@gravity-ui/icons";
-import { Avatar, Card } from "@heroui/react";
+import { Button, ButtonGroup, Card } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { NewEvent as Event } from "@/db/types";
@@ -19,12 +19,13 @@ export function EventsPage({ events }: { events: Event[] }) {
               </div>
               <div className="col-span-6" />
               <div className="flex justify-end items-center col-span-3 gap-2">
-                <CreateEvent />
-                <Avatar variant="soft" size="sm">
-                  <Avatar.Fallback>
+                <ButtonGroup variant="tertiary">
+                  <CreateEvent />
+                  <Button isIconOnly aria-label="User">
+                    <ButtonGroup.Separator />
                     <Person />
-                  </Avatar.Fallback>
-                </Avatar>
+                  </Button>
+                </ButtonGroup>
               </div>
             </div>
           </Card.Header>

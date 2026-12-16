@@ -43,8 +43,8 @@ export function CreateEvent() {
   };
   return (
     <Modal>
-      <Button size="sm">
-        <Plus /> Event
+      <Button isIconOnly aria-label="Create Event">
+        <Plus />
       </Button>
       <Modal.Backdrop variant="blur">
         <Modal.Container placement="center">

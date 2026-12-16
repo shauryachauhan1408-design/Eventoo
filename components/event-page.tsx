@@ -2,11 +2,12 @@ import {
   Eye,
   File,
   Persons,
+  QrCode,
   ThumbsDown,
   ThumbsUp,
   TrashBin,
 } from "@gravity-ui/icons";
-import { Avatar, Button, Card } from "@heroui/react";
+import { Avatar, Button, ButtonGroup, Card } from "@heroui/react";
 import { format, parse } from "date-fns";
 import type { NewEvent as Event } from "@/db/types";
 import { EditEvent } from "./edit-event";
@@ -54,16 +55,24 @@ export function EventPage({
             </Card.Header>
             <Card.Footer className="mt-auto flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col">
-                <span className="text-sm font-medium text-foreground">
+                <span className="text-sm font-medium text-foreground max-w-48">
                   {event.venue}
                 </span>
                 <span className="text-xs text-muted">Venue</span>
               </div>
-              <div className="flex gap-3">
-                <EditEvent event={event} />
-                <Button isIconOnly aria-label="Delete" variant="danger-soft">
-                  <TrashBin />
-                </Button>
+              <div className="flex flex-col gap-2">
+                <ButtonGroup variant="tertiary">
+                  <EditEvent event={event} />
+
+                  <Button aria-label="Delete">
+                    <ButtonGroup.Separator />
+                    <TrashBin /> Delete
+                  </Button>
+                  <Button aria-label="Share">
+                    <ButtonGroup.Separator />
+                    <QrCode /> Share
+                  </Button>
+                </ButtonGroup>
               </div>
             </Card.Footer>
           </div>
