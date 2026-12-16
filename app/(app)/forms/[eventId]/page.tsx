@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getEvent } from "@/app/(app)/actions";
+import { getEventWithStats } from "@/app/(app)/actions";
+import { EventFormPage } from "@/components/event-form-page";
 import { EventViewTracker } from "@/components/event-view-tracker";
 import { getDb } from "@/db";
 
@@ -31,13 +32,13 @@ export default async function Form({
   params: Promise<{ eventId: string }>;
 }) {
   const { eventId } = await params;
-  const { success, data: event, error } = await getEvent(eventId);
-  if (!success) return <div>{error}</div>;
+  const { success, data, error } = await getEventWithStats(eventId);
+  if (!success || !data) return <div>{error}</div>;
 
   return (
     <div>
       <EventViewTracker eventId={eventId} />
-      <div>{JSON.stringify(event)}</div>
+      <EventFormPage data={data} />
     </div>
   );
 }
