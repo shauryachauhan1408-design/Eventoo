@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   Eye,
   File,
   Persons,
@@ -8,6 +9,7 @@ import {
 } from "@gravity-ui/icons";
 import { Avatar, Button, ButtonGroup, Card } from "@heroui/react";
 import { format, parse } from "date-fns";
+import Link from "next/link";
 import type { NewEvent as Event } from "@/db/types";
 import { EditEvent } from "./edit-event";
 import { EventPoster } from "./event-poster";
@@ -47,6 +49,11 @@ export function EventPage({
   return (
     <div className="flex w-full items-center justify-center">
       <div className="grid w-full max-w-2xl grid-cols-12 gap-4 p-4">
+        <Link href="/events">
+          <Button variant="tertiary">
+            <ArrowLeft />
+          </Button>
+        </Link>
         <Card className="col-span-12 flex h-auto min-h-38 flex-col sm:flex-row">
           <div className="flex flex-1 flex-col gap-3">
             <Card.Header className="gap-1">
