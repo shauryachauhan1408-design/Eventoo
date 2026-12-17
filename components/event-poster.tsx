@@ -29,6 +29,7 @@ export function EventPoster({ posterKey }: { posterKey?: string }) {
         height={480}
         src={posterUrl}
         className="absolute inset-0 h-full w-full object-cover"
+        unoptimized
       />
     );
   }
