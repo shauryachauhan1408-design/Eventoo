@@ -14,11 +14,12 @@ import { parseTime } from "@internationalized/date";
 import { useFiles } from "files-sdk/react";
 import { type ChangeEvent, useActionState, useEffect, useState } from "react";
 import { editEvent } from "@/app/(app)/events/[id]/actions";
-import type { NewEvent as Event } from "@/db/types";
+import type { Event } from "@/db/types";
 import { PickDate } from "./date-picker";
 
 export function EditEvent({ event }: { event: Event }) {
   const [imageKey, setImageKey] = useState(event.posterKey);
+  const [open, setOpen] = useState<boolean>(false);
   const files = useFiles({
     endpoint: "/api/files",
   });
@@ -30,6 +31,7 @@ export function EditEvent({ event }: { event: Event }) {
       toast.danger(state.error);
     } else if (state.success) {
       toast.success("Event Edited");
+      setOpen(false);
     }
   }, [state]);
   const handleUpload = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -44,7 +46,7 @@ export function EditEvent({ event }: { event: Event }) {
     }
   };
   return (
-    <Modal>
+    <Modal onOpenChange={setOpen} isOpen={open}>
       <Button aria-label="Edit">
         <Pencil /> Edit
       </Button>

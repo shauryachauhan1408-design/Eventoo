@@ -1,6 +1,7 @@
 "use server";
 
 import { eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { ZodError, z } from "zod/v4";
 import { getDb } from "@/db";
 import { events } from "@/db/schema/events";
@@ -68,6 +69,7 @@ export const editEvent = async (
         ...parsedEventInput,
       })
       .where(eq(events.id, eventId));
+    revalidatePath(`/events/${event.id}`);
 
     return { success: true };
   } catch (error) {

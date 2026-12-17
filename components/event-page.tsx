@@ -5,12 +5,12 @@ import {
   Persons,
   ThumbsDown,
   ThumbsUp,
-  TrashBin,
 } from "@gravity-ui/icons";
 import { Avatar, Button, ButtonGroup, Card } from "@heroui/react";
 import { format, parse } from "date-fns";
 import Link from "next/link";
-import type { NewEvent as Event } from "@/db/types";
+import type { Event } from "@/db/types";
+import { DeleteEvent } from "./delete-event";
 import { EditEvent } from "./edit-event";
 import { EventPoster } from "./event-poster";
 import { ShareQR } from "./share-qr";
@@ -71,11 +71,8 @@ export function EventPage({
                 <ButtonGroup variant="tertiary">
                   <EditEvent event={event} />
 
-                  <Button aria-label="Delete">
-                    <ButtonGroup.Separator />
-                    <TrashBin /> Delete
-                  </Button>
-                  <ShareQR eventId={event.id ?? ""} />
+                  <DeleteEvent eventId={event.id} eventName={event.name} />
+                  <ShareQR eventId={event.id} />
                 </ButtonGroup>
               </div>
             </Card.Footer>

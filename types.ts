@@ -1,4 +1,4 @@
-import type { NewEvent as Event } from "@/db/types";
+import type { Event } from "@/db/types";
 
 export type GetEventsByOrganiserResponse = {
   success: boolean;

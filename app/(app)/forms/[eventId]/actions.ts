@@ -12,7 +12,6 @@ import {
   eventResponses,
   eventViews,
 } from "@/db/schema/events";
-import type { NewEventAttendee } from "@/db/types";
 import type { CreateEventResponseResponse } from "@/types";
 import { createEventResponseInput } from "./zod";
 
@@ -107,13 +106,11 @@ export const createEventResponse = async (
         .insert(eventResponses)
         .values({ email, eventId, total_fee: event.fee * attendeeCount })
         .returning();
-      const dbEventAttendees: NewEventAttendee[] = attendees.map(
-        (attendee) => ({
-          eventId,
-          eventResponseId: dbEventResponse.id,
-          ...attendee,
-        }),
-      );
+      const dbEventAttendees = attendees.map((attendee) => ({
+        eventId,
+        eventResponseId: dbEventResponse.id,
+        ...attendee,
+      }));
       await tx.insert(eventAttendees).values(dbEventAttendees);
     });
 

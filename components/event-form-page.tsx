@@ -19,7 +19,7 @@ import {
   createEventReaction,
   createEventResponse,
 } from "@/app/(app)/forms/[eventId]/actions";
-import type { NewEvent as Event } from "@/db/types";
+import type { Event } from "@/db/types";
 import { EventPoster } from "./event-poster";
 
 export function EventFormPage({
@@ -66,7 +66,6 @@ export function EventFormPage({
   }, [state]);
   const handleReaction = async (reaction: "like" | "dislike") => {
     try {
-      if (!event.id) return;
       await createEventReaction(event.id, reaction);
     } catch (error) {
       console.error(error);

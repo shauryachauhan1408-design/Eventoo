@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { ZodError, z } from "zod/v4";
 import { PAGE_SIZE } from "@/constants";
 import { getDb } from "@/db";
@@ -64,6 +65,7 @@ export const createEvent = async (
         organiserId: session.user.id,
         organiserEmail: session.user.email,
       });
+    revalidatePath("/events");
 
     return { success: true };
   } catch (error) {

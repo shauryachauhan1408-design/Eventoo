@@ -1,4 +1,4 @@
-import { pgSchema, snakeCase } from "drizzle-orm/pg-core";
+import { pgSchema, snakeCase, unique } from "drizzle-orm/pg-core";
 import { uuidv7 } from "uuidv7";
 import { eventAttendeeGender, eventReactionType } from "./enums";
 
@@ -45,18 +45,22 @@ export const eventViews = app.table("event_views", (t) => ({
   visiterId: t.uuid().notNull().unique(),
 }));
 
-export const eventReactions = app.table("event_reactions", (t) => ({
-  id: t
-    .uuid()
-    .primaryKey()
-    .$defaultFn(() => uuidv7()),
-  eventId: t
-    .uuid()
-    .notNull()
-    .references(() => events.id, { onDelete: "cascade" }),
-  visiterId: t.uuid().notNull().unique(),
-  type: eventReactionType().notNull(),
-}));
+export const eventReactions = app.table(
+  "event_reactions",
+  (t) => ({
+    id: t
+      .uuid()
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    eventId: t
+      .uuid()
+      .notNull()
+      .references(() => events.id, { onDelete: "cascade" }),
+    visiterId: t.uuid().notNull(),
+    type: eventReactionType().notNull(),
+  }),
+  (t) => [unique().on(t.eventId, t.visiterId)],
+);
 
 export const eventResponses = app.table("event_responses", (t) => ({
   id: t

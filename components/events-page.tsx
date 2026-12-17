@@ -2,7 +2,7 @@ import { ArrowUpRight, Person } from "@gravity-ui/icons";
 import { Button, ButtonGroup, Card } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
-import type { NewEvent as Event } from "@/db/types";
+import type { Event } from "@/db/types";
 import { CreateEvent } from "./create-event";
 import { EventPoster } from "./event-poster";
 

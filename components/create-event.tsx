@@ -17,6 +17,7 @@ import { PickDate } from "./date-picker";
 
 export function CreateEvent() {
   const [imageKey, setImageKey] = useState("");
+  const [open, setOpen] = useState(false);
   const files = useFiles({
     endpoint: "/api/files",
   });
@@ -28,6 +29,7 @@ export function CreateEvent() {
       toast.danger(state.error);
     } else if (state.success) {
       toast.success("Event Created");
+      setOpen(false);
     }
   }, [state]);
   const handleUpload = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -42,7 +44,7 @@ export function CreateEvent() {
     }
   };
   return (
-    <Modal>
+    <Modal onOpenChange={setOpen} isOpen={open}>
       <Button isIconOnly aria-label="Create Event">
         <Plus />
       </Button>

@@ -6,8 +6,8 @@ import type {
   eventViews,
 } from "./schema/events";
 
-export type NewEvent = typeof events.$inferInsert;
-export type NewEventView = typeof eventViews.$inferInsert;
-export type NewEventReaction = typeof eventReactions.$inferInsert;
-export type NewEventResponse = typeof eventResponses.$inferInsert;
-export type NewEventAttendee = typeof eventAttendees.$inferInsert;
+export type Event = typeof events.$inferSelect;
+export type EventView = typeof eventViews.$inferSelect;
+export type EventReaction = typeof eventReactions.$inferSelect;
+export type EventResponse = typeof eventResponses.$inferSelect;
+export type EventAttendee = typeof eventAttendees.$inferSelect;
