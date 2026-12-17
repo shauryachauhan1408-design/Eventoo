@@ -23,7 +23,7 @@ export default function VerifyOtp({
           })
           .then(() => {
             toast.success("OTP Verification Success");
-            router.push("/");
+            router.push("/events");
           })
           .catch((err) => toast.danger(err.message));
       }

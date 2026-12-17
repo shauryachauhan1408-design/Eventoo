@@ -24,7 +24,7 @@ export default function Signin() {
       toast.danger(state.error);
     } else if (state.success) {
       toast.success("Signin Success");
-      router.push("/");
+      router.push("/events");
     }
   }, [state, router]);
   return (
