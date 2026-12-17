@@ -87,12 +87,21 @@ export const createEventResponse = async (
       });
     const event = await getDb().query.events.findFirst({
       where: { id: eventId },
-      columns: { fee: true },
+      columns: { fee: true, capacity: true },
+      with: { attendees: { columns: { id: true } } },
     });
     if (!event) {
       return { success: false, error: "Event not found" };
     }
-
+    const remSeats = event.capacity - event.attendees.length;
+    if (remSeats === 0) {
+      return { success: false, error: "Event is full" };
+    } else if (remSeats < attendeeCount) {
+      return {
+        success: false,
+        error: `Only ${remSeats} seats remain available`,
+      };
+    }
     await getDb().transaction(async (tx) => {
       const [dbEventResponse] = await tx
         .insert(eventResponses)
