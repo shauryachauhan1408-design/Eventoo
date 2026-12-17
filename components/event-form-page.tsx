@@ -124,9 +124,10 @@ export function EventFormPage({
               <Card.Header className="gap-3">
                 <div className="flex flex-col gap-1">
                   <span className="text-xs font-medium text-muted uppercase">
-                    Capacity
+                    Availability
                   </span>
                   <Card.Title className="pe-8 text-sm sm:text-base">
+                    {Number(event.capacity) - stats.attendee_count}/
                     {event.capacity}
                   </Card.Title>
                 </div>
@@ -250,10 +251,16 @@ export function EventFormPage({
                   </div>
                 ))}
                 <Input hidden readOnly value={event.id} name="event_id" />
-                <div className="w-full flex flex-row-reverse">
+                <div className="w-full flex justify-between items-center flex-row-reverse">
                   <Button type="submit" isDisabled={pending}>
-                    {pending ? <Spinner size="sm" color="current" /> : "Submit"}
+                    {pending ? <Spinner size="sm" color="current" /> : "Book"}
                   </Button>
+                  <span>
+                    <span className="mr-2">Total</span>
+                    <span className="font-semibold">
+                      ${Number(event.fee) * attendeeCount}
+                    </span>
+                  </span>
                 </div>
               </div>
             </Card.Content>
