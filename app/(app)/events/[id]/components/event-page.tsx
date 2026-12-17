@@ -10,9 +10,9 @@ import { Avatar, Button, ButtonGroup, Card } from "@heroui/react";
 import { format, parse } from "date-fns";
 import Link from "next/link";
 import type { Event } from "@/db/types";
+import { EventPoster } from "../../../components/event-poster";
 import { DeleteEvent } from "./delete-event";
 import { EditEvent } from "./edit-event";
-import { EventPoster } from "./event-poster";
 import { ShareQR } from "./share-qr";
 
 export function EventPage({

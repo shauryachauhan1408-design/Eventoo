@@ -3,7 +3,7 @@
 import { TrashBin } from "@gravity-ui/icons";
 import { AlertDialog, Button, ButtonGroup, toast } from "@heroui/react";
 import { useRouter } from "next/navigation";
-import { deleteEvent } from "@/app/(app)/events/[id]/actions";
+import { deleteEvent } from "../actions";
 
 export function DeleteEvent({
   eventId,

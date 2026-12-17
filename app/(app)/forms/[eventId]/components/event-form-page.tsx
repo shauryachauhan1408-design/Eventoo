@@ -20,7 +20,7 @@ import {
   createEventResponse,
 } from "@/app/(app)/forms/[eventId]/actions";
 import type { Event } from "@/db/types";
-import { EventPoster } from "./event-poster";
+import { EventPoster } from "../../../components/event-poster";
 
 export function EventFormPage({
   data: { event, ...stats },

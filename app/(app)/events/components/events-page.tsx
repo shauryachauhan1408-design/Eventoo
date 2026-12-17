@@ -3,9 +3,9 @@ import { ButtonGroup, Card } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Event } from "@/db/types";
+import { EventPoster } from "../../components/event-poster";
 import { Account } from "./account";
 import { CreateEvent } from "./create-event";
-import { EventPoster } from "./event-poster";
 
 export function EventsPage({ events }: { events: Event[] }) {
   return (

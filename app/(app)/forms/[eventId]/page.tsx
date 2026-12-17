@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getEventWithStats } from "@/app/(app)/actions";
-import { EventFormPage } from "@/components/event-form-page";
-import { EventViewTracker } from "@/components/event-view-tracker";
+import { EventViewTracker } from "@/app/(app)/forms/[eventId]/components/event-view-tracker";
 import { getDb } from "@/db";
+import { EventFormPage } from "./components/event-form-page";
 
 export async function generateMetadata({
   params,

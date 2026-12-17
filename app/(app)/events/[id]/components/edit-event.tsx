@@ -15,7 +15,7 @@ import { useFiles } from "files-sdk/react";
 import { type ChangeEvent, useActionState, useEffect, useState } from "react";
 import { editEvent } from "@/app/(app)/events/[id]/actions";
 import type { Event } from "@/db/types";
-import { PickDate } from "./date-picker";
+import { PickDate } from "../../components/date-picker";
 
 export function EditEvent({ event }: { event: Event }) {
   const [imageKey, setImageKey] = useState(event.posterKey);

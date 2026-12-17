@@ -1,6 +1,6 @@
 import { connection } from "next/server";
-import { EventsPage } from "@/components/events-page";
 import { getEventsByOrganiser } from "./actions";
+import { EventsPage } from "./components/events-page";
 
 export default async function Events() {
   await connection();
