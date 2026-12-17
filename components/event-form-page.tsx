@@ -15,7 +15,10 @@ import {
 import { format, parse } from "date-fns";
 import { useActionState, useEffect, useState } from "react";
 import { uuidv7 } from "uuidv7";
-import { createEventResponse } from "@/app/(app)/forms/[eventId]/actions";
+import {
+  createEventReaction,
+  createEventResponse,
+} from "@/app/(app)/forms/[eventId]/actions";
 import type { NewEvent as Event } from "@/db/types";
 import { EventPoster } from "./event-poster";
 
@@ -61,6 +64,15 @@ export function EventFormPage({
       toast.success("Submit Success");
     }
   }, [state]);
+  const handleReaction = async (reaction: "like" | "dislike") => {
+    try {
+      if (!event.id) return;
+      await createEventReaction(event.id, reaction);
+    } catch (error) {
+      console.error(error);
+      toast.danger("Something went wrong");
+    }
+  };
   return (
     <div className="flex w-full items-center justify-center">
       <div className="grid w-full max-w-2xl grid-cols-12 gap-4 p-4">
@@ -84,14 +96,20 @@ export function EventFormPage({
                     {stats.view_count}
                   </span>
                 </Button>
-                <Button>
+                <Button
+                  aria-label="Like"
+                  onClick={async () => handleReaction("like")}
+                >
                   <ButtonGroup.Separator />
                   <ThumbsUp />
                   <span className="text-xs font-semibold">
                     {stats.like_count}
                   </span>
                 </Button>
-                <Button aria-label="Dislike">
+                <Button
+                  aria-label="Dislike"
+                  onClick={async () => handleReaction("dislike")}
+                >
                   <ButtonGroup.Separator />
                   <ThumbsDown />
                   <span className="text-xs font-semibold">
