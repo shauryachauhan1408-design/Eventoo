@@ -16,5 +16,9 @@ export default function Signout() {
       toast.danger("Signout Failed");
     }
   };
-  return <Button onClick={handleSignout}>Signout</Button>;
+  return (
+    <Button variant="danger-soft" onClick={handleSignout} className="w-full">
+      Signout
+    </Button>
+  );
 }

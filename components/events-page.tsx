@@ -1,8 +1,9 @@
-import { ArrowUpRight, Person } from "@gravity-ui/icons";
-import { Button, ButtonGroup, Card } from "@heroui/react";
+import { ArrowUpRight } from "@gravity-ui/icons";
+import { ButtonGroup, Card } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Event } from "@/db/types";
+import { Account } from "./account";
 import { CreateEvent } from "./create-event";
 import { EventPoster } from "./event-poster";
 
@@ -21,10 +22,7 @@ export function EventsPage({ events }: { events: Event[] }) {
               <div className="flex justify-end items-center col-span-3 gap-2">
                 <ButtonGroup variant="tertiary">
                   <CreateEvent />
-                  <Button isIconOnly aria-label="User">
-                    <ButtonGroup.Separator />
-                    <Person />
-                  </Button>
+                  <Account />
                 </ButtonGroup>
               </div>
             </div>
