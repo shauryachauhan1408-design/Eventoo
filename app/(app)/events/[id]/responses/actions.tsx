@@ -1,9 +1,11 @@
+import { PAGE_SIZE } from "@/constants";
 import { getDb } from "@/db";
 import { getAuthServer } from "@/lib/auth/server";
 import type { GetEventResponsesResponse } from "@/types";
 
 export const getEventResponses = async (
   eventId: string,
+  page: number = 1,
 ): Promise<GetEventResponsesResponse> => {
   try {
     const { data: session } = await getAuthServer().getSession();
@@ -12,7 +14,13 @@ export const getEventResponses = async (
     }
     const event = await getDb().query.events.findFirst({
       where: { id: eventId, organiserId: session.user.id },
-      with: { responses: { with: { attendees: { columns: { id: true } } } } },
+      with: {
+        responses: {
+          with: { attendees: { columns: { id: true } } },
+          limit: PAGE_SIZE,
+          offset: (page - 1) * PAGE_SIZE,
+        },
+      },
       columns: { id: true },
     });
     if (!event) {

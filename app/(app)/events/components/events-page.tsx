@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Event } from "@/db/types";
 import { EventPoster } from "../../components/event-poster";
+import { Pagination } from "../../components/pagination";
 import { Account } from "./account";
 import { CreateEvent } from "./create-event";
 
@@ -53,6 +54,9 @@ export function EventsPage({ events }: { events: Event[] }) {
             </Link>
           ))
         )}
+        <div className="col-span-12">
+          <Pagination />
+        </div>
       </div>
     </div>
   );

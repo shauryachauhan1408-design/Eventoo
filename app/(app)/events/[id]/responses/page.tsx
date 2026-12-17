@@ -1,14 +1,18 @@
 import { ArrowLeft, File } from "@gravity-ui/icons";
 import { Avatar, Button, Card, Link } from "@heroui/react";
+import { Pagination } from "@/app/(app)/components/pagination";
 import { getEventResponses } from "./actions";
 
 export default async function EventResponses({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ page: number }>;
 }) {
   const { id } = await params;
-  const { success, data, error } = await getEventResponses(id);
+  const { page } = await searchParams;
+  const { success, data, error } = await getEventResponses(id, page);
   if (!success || !data) return <div>{error}</div>;
 
   return (
@@ -40,6 +44,9 @@ export default async function EventResponses({
               </div>
             </Card>
           ))}
+          <div className="col-span-12">
+            <Pagination />
+          </div>
         </div>
       </div>
     </div>
