@@ -4,7 +4,9 @@ import {
   Button,
   Input,
   Label,
+  ListBox,
   Modal,
+  Select,
   Spinner,
   TextArea,
   TimeField,
@@ -39,7 +41,7 @@ export function CreateEvent() {
             <Modal.Dialog>
               <Modal.CloseTrigger />
               <Modal.Header>
-                <Modal.Heading>Create Event</Modal.Heading>
+                <Modal.Heading className="text-xl">Create Event</Modal.Heading>
               </Modal.Header>
               <Modal.Body>
                 <div className="w-full flex flex-col items-center justify-center gap-4">
@@ -89,9 +91,6 @@ export function CreateEvent() {
                   </div>
                   <div className="grid grid-cols-1 w-full md:grid-cols-2 gap-2">
                     <PickDate name="start_date" />
-                    <PickDate name="end_date" />
-                  </div>
-                  <div className="grid grid-cols-1 w-full md:grid-cols-2 gap-2">
                     <TimeField
                       className="flex flex-col gap-1 w-full md:col-span-1"
                       name="start_time"
@@ -103,6 +102,9 @@ export function CreateEvent() {
                         </TimeField.Input>
                       </TimeField.Group>
                     </TimeField>
+                  </div>
+                  <div className="grid grid-cols-1 w-full md:grid-cols-2 gap-2">
+                    <PickDate name="end_date" />
                     <TimeField
                       className="flex flex-col gap-1 w-full md:col-span-1"
                       name="end_time"
@@ -117,14 +119,30 @@ export function CreateEvent() {
                   </div>
                   <div className="grid grid-cols-1 w-full md:grid-cols-2 gap-2">
                     <div className="flex flex-col gap-1 w-full md:col-span-1">
-                      <Label htmlFor="time_zone">Time Zone</Label>
-                      <Input
+                      <Select
+                        className="w-full"
+                        placeholder="Select one"
+                        variant="secondary"
                         id="time_zone"
                         name="time_zone"
-                        placeholder="Asia/Kolkata"
-                        type="text"
-                        variant="secondary"
-                      />
+                      >
+                        <Label>Time Zone</Label>
+                        <Select.Trigger>
+                          <Select.Value />
+                          <Select.Indicator />
+                        </Select.Trigger>
+                        <Select.Popover>
+                          <ListBox>
+                            <ListBox.Item
+                              id="asia-kolkata"
+                              textValue="Asia/Kolkata"
+                            >
+                              Asia/Kolkata
+                              <ListBox.ItemIndicator />
+                            </ListBox.Item>
+                          </ListBox>
+                        </Select.Popover>
+                      </Select>
                     </div>
                     <div className="flex flex-col gap-1 w-full md:col-span-1">
                       <Label htmlFor="capacity">Capacity</Label>
@@ -132,7 +150,8 @@ export function CreateEvent() {
                         id="capacity"
                         name="capacity"
                         placeholder="12"
-                        type="text"
+                        type="number"
+                        min={1}
                         variant="secondary"
                       />
                     </div>

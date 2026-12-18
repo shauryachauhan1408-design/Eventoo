@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar, DateField, DatePicker, Label } from "@heroui/react";
-import { parseDate } from "@internationalized/date";
+import { getLocalTimeZone, parseDate, today } from "@internationalized/date";
 
 export function PickDate({
   name,
@@ -10,6 +10,8 @@ export function PickDate({
   name: string;
   defaultValue?: string;
 }) {
+  const minDate = today(getLocalTimeZone());
+
   return (
     <DatePicker
       className="flex flex-col gap-1 w-full md:col-span-1"
@@ -30,7 +32,7 @@ export function PickDate({
         </DateField.Suffix>
       </DateField.Group>
       <DatePicker.Popover>
-        <Calendar aria-label="Event date">
+        <Calendar aria-label="Event date" minValue={minDate}>
           <Calendar.Header>
             <Calendar.YearPickerTrigger>
               <Calendar.YearPickerTriggerHeading />
