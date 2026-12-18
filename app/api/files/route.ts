@@ -13,8 +13,8 @@ const router = createFilesRouter({
     if (!session?.user) {
       throw new FilesError("Unauthorized", "sign in");
     }
-    return { keyPrefix: `users/${session.user.id}/` };
+    return { keyPrefix: `/posters/` };
   },
 });
 
-export const { GET, POST, PUT } = createRouteHandler(router);
+export const { POST, PUT } = createRouteHandler(router);
