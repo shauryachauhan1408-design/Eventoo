@@ -7,7 +7,7 @@ export function EventPoster({ posterKey }: { posterKey?: string }) {
         alt="Event Poster"
         width={480}
         height={480}
-        src={`${process.env.AWS_ENDPOINT_URL_S3}/${process.env.S3_BUCKET}/posters/${posterKey}`}
+        src={`${process.env.NEXT_PUBLIC_POSTER_BASE_URL}/${posterKey}`}
         className="absolute inset-0 h-full w-full object-cover"
         unoptimized
       />
