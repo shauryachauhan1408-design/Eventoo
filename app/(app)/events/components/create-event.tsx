@@ -134,8 +134,9 @@ export function CreateEvent() {
                         <Select.Popover>
                           <ListBox>
                             <ListBox.Item
-                              id="asia-kolkata"
+                              id="Asia/Kolkata"
                               textValue="Asia/Kolkata"
+                              value="Asia/Kolkata"
                             >
                               Asia/Kolkata
                               <ListBox.ItemIndicator />
