@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  ArrowUpRight,
   Eye,
   File,
   Persons,
@@ -135,19 +136,70 @@ export function EventPage({
         </div>
         <div className="col-span-12">
           <div className="flex flex-col gap-0.5 md:justify-between md:py-2">
-            <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
-                <Persons />
-              </Avatar>
-              <div className="flex flex-1 flex-col justify-center gap-1">
-                <Card.Title className="text-sm">
-                  {stats.attendee_count}
-                </Card.Title>
-                <Card.Description className="text-xs">
-                  Total Attendees
-                </Card.Description>
-              </div>
-            </Card>
+            <div className="grid grid-cols-12 gap-2">
+              <Link
+                href={`/events/${event.id}/responses`}
+                className="col-span-6"
+              >
+                <Card className="flex flex-row gap-3 p-1 col-span-6 cursor-pointer">
+                  <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
+                    <File />
+                  </Avatar>
+                  <div className="flex flex-1 flex-col justify-center gap-1">
+                    <Card.Title className="text-sm">
+                      {stats.response_count}
+                    </Card.Title>
+                    <Card.Description className="text-xs">
+                      Responses
+                    </Card.Description>
+                    <ArrowUpRight
+                      aria-label="Close banner"
+                      className="absolute inset-e-3 top-3"
+                    />
+                  </div>
+                </Card>
+              </Link>
+              <Card className="flex flex-row gap-3 p-1 col-span-6">
+                <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
+                  <Persons />
+                </Avatar>
+                <div className="flex flex-1 flex-col justify-center gap-1">
+                  <Card.Title className="text-sm">
+                    {stats.attendee_count}
+                  </Card.Title>
+                  <Card.Description className="text-xs">
+                    Total Attendees
+                  </Card.Description>
+                </div>
+              </Card>
+            </div>
+
+            <div className="grid grid-cols-12 gap-2">
+              <Card className="flex flex-row gap-3 p-1 col-span-6">
+                <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
+                  <ThumbsUp />
+                </Avatar>
+                <div className="flex flex-1 flex-col justify-center gap-1">
+                  <Card.Title className="text-sm">
+                    {stats.like_count}
+                  </Card.Title>
+                  <Card.Description className="text-xs">Likes</Card.Description>
+                </div>
+              </Card>
+              <Card className="flex flex-row gap-3 p-1 col-span-6">
+                <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
+                  <ThumbsDown />
+                </Avatar>
+                <div className="flex flex-1 flex-col justify-center gap-1">
+                  <Card.Title className="text-sm">
+                    {stats.like_count}
+                  </Card.Title>
+                  <Card.Description className="text-xs">
+                    Dislikes
+                  </Card.Description>
+                </div>
+              </Card>
+            </div>
             <Card className="flex flex-row gap-3 p-1">
               <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
                 <Eye />
@@ -155,39 +207,6 @@ export function EventPage({
               <div className="flex flex-1 flex-col justify-center gap-1">
                 <Card.Title className="text-sm">{stats.view_count}</Card.Title>
                 <Card.Description className="text-xs">Views</Card.Description>
-              </div>
-            </Card>
-            <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
-                <ThumbsUp />
-              </Avatar>
-              <div className="flex flex-1 flex-col justify-center gap-1">
-                <Card.Title className="text-sm">{stats.like_count}</Card.Title>
-                <Card.Description className="text-xs">Likes</Card.Description>
-              </div>
-            </Card>
-            <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
-                <ThumbsDown />
-              </Avatar>
-              <div className="flex flex-1 flex-col justify-center gap-1">
-                <Card.Title className="text-sm">{stats.like_count}</Card.Title>
-                <Card.Description className="text-xs">
-                  Dislikes
-                </Card.Description>
-              </div>
-            </Card>
-            <Card className="flex flex-row gap-3 p-1">
-              <Avatar className="size-14 rounded-xl bg-accent text-accent-foreground">
-                <File />
-              </Avatar>
-              <div className="flex flex-1 flex-col justify-center gap-1">
-                <Card.Title className="text-sm">
-                  {stats.response_count}
-                </Card.Title>
-                <Card.Description className="text-xs">
-                  Responses
-                </Card.Description>
               </div>
             </Card>
           </div>
