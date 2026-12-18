@@ -10,17 +10,13 @@ import {
   TimeField,
   toast,
 } from "@heroui/react";
-import { useFiles } from "files-sdk/react";
-import { type ChangeEvent, useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { createEvent } from "@/app/(app)/events/actions";
 import { PickDate } from "./date-picker";
+import { DropZone } from "./dropzone";
 
 export function CreateEvent() {
-  const [imageKey, setImageKey] = useState("");
   const [open, setOpen] = useState(false);
-  const files = useFiles({
-    endpoint: "/api/files",
-  });
   const [state, formAction, pending] = useActionState(createEvent, {
     success: false,
   });
@@ -32,17 +28,6 @@ export function CreateEvent() {
       setOpen(false);
     }
   }, [state]);
-  const handleUpload = async (e: ChangeEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    if (!e.target.files) return;
-
-    try {
-      const { key } = await files.upload(e.target.files[0]);
-      setImageKey(key);
-    } catch (error) {
-      console.error(error);
-    }
-  };
   return (
     <Modal onOpenChange={setOpen} isOpen={open}>
       <Button isIconOnly aria-label="Create Event">
@@ -58,18 +43,9 @@ export function CreateEvent() {
               </Modal.Header>
               <Modal.Body>
                 <div className="w-full flex flex-col items-center justify-center gap-4">
+                  <DropZone />
                   <div className="grid grid-cols-1 w-full md:grid-cols-2 gap-2">
-                    <div className="flex flex-col gap-1 w-full md:col-span-1">
-                      <Label htmlFor="poster">Poster</Label>
-                      <Input
-                        id="poster"
-                        type="file"
-                        variant="secondary"
-                        onChange={handleUpload}
-                        accept="image/*"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1 w-full md:col-span-1">
+                    <div className="flex flex-col gap-1 w-full col-span-2">
                       <Label htmlFor="name">Name</Label>
                       <Input
                         id="name"
@@ -161,8 +137,6 @@ export function CreateEvent() {
                       />
                     </div>
                   </div>
-
-                  <Input hidden value={imageKey} name="poster_key" readOnly />
                 </div>
               </Modal.Body>
               <Modal.Footer>

@@ -11,18 +11,14 @@ import {
   toast,
 } from "@heroui/react";
 import { parseTime } from "@internationalized/date";
-import { useFiles } from "files-sdk/react";
-import { type ChangeEvent, useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { editEvent } from "@/app/(app)/events/[id]/actions";
 import type { Event } from "@/db/types";
 import { PickDate } from "../../components/date-picker";
+import { DropZone } from "../../components/dropzone";
 
 export function EditEvent({ event }: { event: Event }) {
-  const [imageKey, setImageKey] = useState(event.posterKey);
   const [open, setOpen] = useState<boolean>(false);
-  const files = useFiles({
-    endpoint: "/api/files",
-  });
   const [state, formAction, pending] = useActionState(editEvent, {
     success: false,
   });
@@ -34,17 +30,6 @@ export function EditEvent({ event }: { event: Event }) {
       setOpen(false);
     }
   }, [state]);
-  const handleUpload = async (e: ChangeEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    if (!e.target.files) return;
-
-    try {
-      const { key } = await files.upload(e.target.files[0]);
-      setImageKey(key);
-    } catch (error) {
-      console.error(error);
-    }
-  };
   return (
     <Modal onOpenChange={setOpen} isOpen={open}>
       <Button aria-label="Edit">
@@ -60,18 +45,9 @@ export function EditEvent({ event }: { event: Event }) {
               </Modal.Header>
               <Modal.Body>
                 <div className="w-full flex flex-col items-center justify-center gap-4">
+                  <DropZone posterKey={event.posterKey ?? ""} />
                   <div className="grid grid-cols-1 w-full md:grid-cols-2 gap-2">
-                    <div className="flex flex-col gap-1 w-full md:col-span-1">
-                      <Label htmlFor="poster">Poster</Label>
-                      <Input
-                        id="poster"
-                        type="file"
-                        variant="secondary"
-                        onChange={handleUpload}
-                        accept="image/*"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1 w-full md:col-span-1">
+                    <div className="flex flex-col gap-1 col-span-2">
                       <Label htmlFor="name">Name</Label>
                       <Input
                         id="name"
@@ -174,13 +150,6 @@ export function EditEvent({ event }: { event: Event }) {
                       />
                     </div>
                   </div>
-
-                  <Input
-                    hidden
-                    value={imageKey ?? undefined}
-                    name="poster_key"
-                    readOnly
-                  />
                   <Input hidden value={event.id} name="event_id" readOnly />
                 </div>
               </Modal.Body>
