@@ -35,14 +35,21 @@ export type DeleteEventResponse = {
 export type GetEventResponsesResponse = {
   success: boolean;
   data?: {
-    id: string;
-    email: string;
-    eventId: string;
-    total_fee: number;
-    attendees: {
+    name: string;
+    responses: {
       id: string;
+      email: string;
+      eventId: string;
+      total_fee: number;
+      attendees: {
+        id: string;
+      }[];
     }[];
-  }[];
+  };
+  error?: string;
+};
+export type DeleteEventResponseResponse = {
+  success: boolean;
   error?: string;
 };
 export type GetEventResponse = {
