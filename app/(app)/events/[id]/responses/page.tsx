@@ -1,5 +1,6 @@
 import { ArrowLeft, File } from "@gravity-ui/icons";
 import { Avatar, Button, Card, Link } from "@heroui/react";
+import { EmptyState } from "@/app/(app)/components/empty-state";
 import { Pagination } from "@/app/(app)/components/pagination";
 import { getEventResponses } from "./actions";
 import { DeleteEventResponse } from "./components/delete-event-response";
@@ -34,7 +35,10 @@ export default async function EventResponses({
         </Card>
         <div className="col-span-12 flex flex-col gap-0.5 md:justify-between md:py-2">
           {data.responses.length === 0 ? (
-            <div>No Responses</div>
+            <EmptyState
+              title="No Responses Found"
+              description="Wait for your attendees to book"
+            />
           ) : (
             data.responses.map((response) => (
               <Card

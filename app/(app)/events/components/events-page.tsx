@@ -3,6 +3,7 @@ import { ButtonGroup, Card } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Event } from "@/db/types";
+import { EmptyState } from "../../components/empty-state";
 import { EventPoster } from "../../components/event-poster";
 import { Pagination } from "../../components/pagination";
 import { Account } from "./account";
@@ -30,7 +31,10 @@ export function EventsPage({ events }: { events: Event[] }) {
           </Card.Header>
         </Card>
         {events.length === 0 ? (
-          <div>No Events Found</div>
+          <EmptyState
+            title="No Events Found"
+            description="There are no events. You can create a new one today."
+          />
         ) : (
           events.map((event) => (
             <Link
